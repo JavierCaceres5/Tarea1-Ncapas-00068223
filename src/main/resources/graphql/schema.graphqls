@@ -1,0 +1,50 @@
+type Game {
+    id: String!
+    name: String!
+    genres: [Genre!]!
+    classification: Classification
+    dev: String
+    details: GameDetails
+    reviews: [Reviews!]!
+    platforms: [Platforms!]!
+}
+
+enum Classification {
+    E
+    E_PLUS_10
+    T
+    M
+}
+
+enum Genre {
+    SHOOTER
+    ADVENTURE
+    RACING
+    PUZZLE
+}
+
+type GameDetails {
+    id: ID!
+    about: String
+    publishYear: Int
+}
+
+type Platforms {
+    id: ID!
+    name: String!
+    company: String
+}
+
+type Reviews {
+    id: ID!
+    user: String!
+    rating: Int
+    comment: String
+}
+
+type Query {
+    allGames: [Game!]!
+    gameById(id: String!): Game
+    allPlatforms: [Platforms!]!
+    reviewsByGame(gameId: String!): [Reviews!]!
+}
